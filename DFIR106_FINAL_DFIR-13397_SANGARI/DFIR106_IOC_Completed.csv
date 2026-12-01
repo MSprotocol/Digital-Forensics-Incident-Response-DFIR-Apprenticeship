@@ -1,0 +1,26 @@
+IOC,IOC Type,Indicator
+1,IP,203.0.113.77
+2,IP,198.51.100.44
+3,IP,192.0.2.80
+4,IP,192.0.2.81
+5,Host,DEV-LNX-07
+6,Host,GH-RUNNER-03
+7,Domain,npm-cache.example.invalid
+8,Domain,api.github.example.invalid
+9,File,setup.mjs
+10,File,Math_c91b7f01.js
+11,File,math_init.js
+12,File,/tmp/.bun-4301/bun
+13,File,/tmp/.kb-results-43191.json
+14,Package,@datasprout/cache-helper@2.9.4
+15,Package,@kestrelbridge/log-stream@1.7.15
+16,Package,@kestrelbridge/ui-theme@4.2.9
+17,Package,@kestrelbridge/secure-cache@3.5.12
+18,Token,npm-dev-publish-44
+19,AWS Principal,dev-build-user
+20,K8s Account,system:serviceaccount:build:ci-publisher
+21,Vault Identity,token-ci-publisher
+22,GitHub Repo,kestrelbridge-ops-cache-4731
+23,GitHub Repo,kestrelbridge-runner-cache-9921
+24,Alert,EDR-106-1001
+25,Alert,EDR-106-1003

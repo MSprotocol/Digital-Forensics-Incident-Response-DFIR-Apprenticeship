@@ -1,0 +1,45 @@
+event_id,timestamp_utc,timestamp_wat,event_description,source_file
+T001,2026-08-04 06:14:48,2026-08-04 07:14:48,Legitimate commit a144b5a created for log-stream 1.7.14,repository_commits.csv
+T002,2026-08-04 06:15:02,2026-08-04 07:15:02,Legitimate release activity observed,organization_audit_log.jsonl
+T003,2026-08-04 06:15:30,2026-08-04 07:15:30,@kestrelbridge/log-stream@1.7.14 published,publish_events.jsonl
+T004,2026-08-04 07:53:58,2026-08-04 08:53:58,npm ci begins on DEV-LNX-07,process_tree.csv
+T005,2026-08-04 07:54:01,2026-08-04 08:54:01,cache-helper@2.9.4 downloaded,download_access.csv
+T006,2026-08-04 07:54:08,2026-08-04 08:54:08,node setup.mjs executes,process_tree.csv
+T007,2026-08-04 07:54:09,2026-08-04 08:54:09,Bun runtime extracted,process_tree.csv
+T008,2026-08-04 07:54:12,2026-08-04 08:54:12,Bun launches Math_c91b7f01.js,process_tree.csv
+T009,2026-08-04 07:54:12,2026-08-04 08:54:12,EDR alert EDR-106-1001 generated,edr_alerts.jsonl
+T010,2026-08-04 07:54:35,2026-08-04 08:54:35,AWS GetCallerIdentity,CloudTrail
+T011,2026-08-04 07:54:36,2026-08-04 08:54:36,AWS Secrets enumeration,CloudTrail
+T012,2026-08-04 07:54:39,2026-08-04 08:54:39,Kubernetes secrets listed,kubernetes_audit.jsonl
+T013,2026-08-04 07:54:40,2026-08-04 08:54:40,npm-publisher-token retrieved,kubernetes_audit.jsonl
+T014,2026-08-04 07:54:44,2026-08-04 08:54:44,Vault CI secret read,vault_audit.jsonl
+T015,2026-08-04 07:55:03,2026-08-04 08:55:03,Results file created,filesystem_timeline.csv
+T016,2026-08-04 07:55:05,2026-08-04 08:55:05,Exfiltration to npm-cache endpoint,proxy_access.log
+T017,2026-08-04 07:55:12,2026-08-04 08:55:12,Temporary files deleted,process_tree.csv
+T018,2026-08-04 08:03:50,2026-08-04 09:03:50,Chidi PAT used from 203.0.113.77,organization_audit_log.jsonl
+T019,2026-08-04 08:04:02,2026-08-04 09:04:02,GitHub repository created,organization_audit_log.jsonl
+T020,2026-08-04 08:04:30,2026-08-04 09:04:30,Encrypted results uploaded,organization_audit_log.jsonl
+T021,2026-08-04 08:05:10,2026-08-04 09:05:10,VS Code persistence committed,repository_commits.csv
+T022,2026-08-04 08:06:15,2026-08-04 09:06:15,Claude persistence committed,repository_commits.csv
+T023,2026-08-04 08:06:19,2026-08-04 09:06:19,Branch protection bypass,branch_protection_audit.jsonl
+T024,2026-08-04 08:08:02,2026-08-04 09:08:02,AWS credentials reused externally,CloudTrail
+T025,2026-08-04 08:08:37,2026-08-04 09:08:37,Secret access successful,CloudTrail
+T026,2026-08-04 08:09:52,2026-08-04 09:09:52,Kubernetes secret retrieved externally,kubernetes_audit.jsonl
+T027,2026-08-04 08:10:25,2026-08-04 09:10:25,Vault staging secret retrieved,vault_audit.jsonl
+T028,2026-08-04 08:16:01,2026-08-04 09:16:01,log-stream 1.7.15 published,publish_events.jsonl
+T029,2026-08-04 08:16:28,2026-08-04 09:16:28,ui-theme 4.2.9 published,publish_events.jsonl
+T030,2026-08-04 08:16:51,2026-08-04 09:16:51,secure-cache 3.5.12 published,publish_events.jsonl
+T031,2026-08-04 08:20:11,2026-08-04 09:20:11,Runner executes setup.mjs,job_884210
+T032,2026-08-04 08:20:21,2026-08-04 09:20:21,OIDC token requested,job_884210
+T033,2026-08-04 08:21:10,2026-08-04 09:21:10,Runner exfiltration succeeds,proxy_access.log
+T034,2026-08-04 09:05:00,2026-08-04 10:05:00,Incident opened,incident_ticket.json
+T035,2026-08-04 09:22:00,2026-08-04 10:22:00,DEV-LNX-07 isolated,containment_actions.csv
+T036,2026-08-04 09:35:00,2026-08-04 10:35:00,Packages deprecated,containment_actions.csv
+T037,2026-08-04 10:04:00,2026-08-04 11:04:00,Containment declared (prematurely),containment_actions.csv
+T038,2026-08-05 02:15:08,2026-08-05 03:15:08,Nightly reinfection begins,job_884511
+T039,2026-08-05 02:15:55,2026-08-05 03:15:55,Primary channel blocked,proxy_access.log
+T040,2026-08-05 02:16:12,2026-08-05 03:16:12,GitHub fallback channel activated,proxy_access.log
+T041,2026-08-05 02:20:00,2026-08-05 03:20:00,Critical EDR alert,edr_alerts.jsonl
+T042,2026-08-05 03:05:00,2026-08-05 04:05:00,Runner isolated,containment_actions.csv
+T043,2026-08-05 03:20:00,2026-08-05 04:20:00,"OIDC, Vault, K8s revoked",containment_actions.csv
+T044,2026-08-05 04:10:00,2026-08-05 05:10:00,Cache purge completed,containment_actions.csv

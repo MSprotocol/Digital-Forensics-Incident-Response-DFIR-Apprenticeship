@@ -1,0 +1,13 @@
+Service,Identity,Resource,Action,Result,Source
+AWS STS,dev-build-user,Account,GetCallerIdentity,Success,CloudTrail
+AWS Secrets Manager,dev-build-user,prod/payment/webhook-signing-key,GetSecretValue,Success (external),CloudTrail
+AWS SSM,dev-build-user,/staging/db/password,GetParameter,Success,CloudTrail
+AWS SSM,dev-build-user,/prod/root/password,GetParameter,Denied,CloudTrail
+AWS OIDC,GitHubDeployRole,Role assumption,AssumeRoleWithWebIdentity,Success,CloudTrail
+AWS SSM,GitHubDeployRole,/prod/checkout/signing-key,GetParameter,Success,CloudTrail
+Kubernetes,ci-publisher,build secrets,List,Success,K8s Audit
+Kubernetes,ci-publisher,npm-publisher-token,Get,Success,K8s Audit
+Kubernetes,ci-publisher,production secrets,List,Denied,K8s Audit
+Vault,token-ci-publisher,secret/data/ci/npm,Read,Success,Vault Audit
+Vault,token-ci-publisher,secret/data/staging/db,Read,Success,Vault Audit
+Vault,token-ci-publisher,secret/data/prod/payment,Read,Denied,Vault Audit

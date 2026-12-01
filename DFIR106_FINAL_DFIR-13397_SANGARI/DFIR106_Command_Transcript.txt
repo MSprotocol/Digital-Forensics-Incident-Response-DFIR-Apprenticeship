@@ -1,0 +1,613 @@
+
+DFIR106 COMMAND TRANSCRIPT
+Student name:MOHAMMED MOHAMMED SANGARI
+Student ID: DFIR-13397
+Case ID: DFIR106-2026-CHAINTRACE-01
+Analysis workstation: Linux
+Analysis start (WAT): Sun Sep 6 04:10:23 PM UTC 2026
+
+[001]
+
+Date/Time Executed:
+Sun Sep 6 04:12:38 PM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/Evidence/DFIR106_CHAINTRACE_EVIDENCE
+
+Purpose:
+Verify integrity of supplied evidence package.
+
+Command:
+sha256sum -c EVIDENCE_SHA256SUMS.txt
+
+Output:
+All evidence items returned OK.
+
+Interpretation:
+No integrity discrepancies identified.
+Evidence package suitable for forensic examination.
+All files validated successfully against the supplied SHA-256 manifest.
+
+Error/Limitations:
+None observed.
+
+[002]
+
+Date/Time Executed:
+Sun Sep 6 04:14:05 PM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Review business context and identify expected operational behavior.
+
+Command:
+cat 01_CASE_INTAKE/business_context.txt
+
+Output:
+Displayed organizational environment, developer workflow, package publishing policies, and incident background information.
+
+Interpretation:
+KestrelBridge Digital Ltd. develops payment and checkout software using JavaScript/TypeScript, npm, GitHub Actions, AWS, Kubernetes, and Vault.
+Three unexpected package releases were identified, while one earlier release on the same day was confirmed as legitimate.
+Direct publication from developer workstations requires MFA, granular tokens, matching source commits/tags, and approved change tickets.
+
+Error/Limitations:
+No timestamps or package names provided within this artifact.
+Further analysis required using registry and audit artifacts.
+
+[003]
+
+Date/Time Executed:
+Sun Sep 6 04:17:23 PM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Attempt to extract alert-related information from incident_ticket.json.
+
+Command:
+jq 'select(.event_type=="alert") | [.timestamp,.src_ip,.dest_ip,.alert.signature] | @tsv' 01_CASE_INTAKE/incident_ticket.json
+
+Output:
+No output returned.
+
+Interpretation:
+The command produced no results because the JSON structure does not contain event records matching the specified filter.
+
+Error/Limitations:
+Incorrect assumption regarding JSON structure.
+Command retained for reproducibility as required by forensic documentation standards.
+
+[004]
+
+Date/Time Executed:
+Sun Sep 6 04:19:08 PM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Attempt to parse incident_ticket.json using jq.
+
+Command:
+jq 01_CASE_INTAKE/incident_ticket.json
+
+Output:
+jq: error: syntax error, unexpected IDENT, expecting end of file
+
+Interpretation:
+Command failed because the jq filter argument was omitted.
+
+Error/Limitations:
+Syntax error caused by incorrect jq usage.
+Failure recorded to maintain complete command history.
+
+[005]
+
+Date/Time Executed:
+Sun Sep 6 04:21:30 PM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Display and review the contents of incident_ticket.json.
+
+Command:
+jq . 01_CASE_INTAKE/incident_ticket.json
+
+Output:
+Displayed complete incident ticket in formatted JSON structure.
+
+Interpretation:
+Case opened at:
+UTC: 2026-08-04T09:05:00Z
+WAT: 2026-08-04 10:05:00 WAT
+
+Initial indicators included:
+- Node-to-Bun process alert on GH-RUNNER-03
+- Three unexpected internal npm package releases
+- Unusually long npm ci execution on DEV-LNX-07
+
+These indicators establish the initial investigative scope.
+
+Error/Limitations:
+No source IPs, user IDs, package names, or alert identifiers included in this artifact.
+
+[006]
+
+Date/Time Executed:
+Sun Sep 6 04:23:28 PM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Review network and identity relationships within the environment.
+
+Command:
+cat 01_CASE_INTAKE/network_and_identity_map.txt
+
+Output:
+Displayed network architecture, host identities, and documented external addresses.
+
+Interpretation:
+Identified key systems for investigation:
+
+DEV-LNX-07
+Internal IP: 10.20.5.27
+External NAT: 198.51.100.27
+
+GH-RUNNER-03
+Internal IP: 10.20.8.43
+
+Observed external addresses:
+203.0.113.77 (suspected actor activity)
+198.51.100.44 (suspected primary exfiltration endpoint)
+
+These addresses should be monitored during subsequent network and cloud analysis.
+
+Error/Limitations:
+Artifact provides contextual information only and does not confirm communication occurred.
+
+[007]
+
+Date/Time Executed:
+Sun Sep 6 04:25:07 PM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Review time normalization requirements.
+
+Command:
+cat 01_CASE_INTAKE/time_zone_and_clock_notes.txt
+
+Output:
+Displayed timestamp formats used throughout evidence sources.
+
+Interpretation:
+Identified timestamp formats requiring normalization:
+
+UTC:
+- GitHub
+- AWS
+- Kubernetes
+- Vault
+- Network telemetry
+
+WAT (UTC+1):
+- auth.log
+- Selected shell and audit records
+
+Epoch Milliseconds:
+- npm registry telemetry
+
+Epoch Seconds:
+- Zeek telemetry
+
+Timeline construction must preserve original timestamps and provide normalized UTC and WAT values.
+
+Error/Limitations:
+No specific event timestamps contained within this artifact.
+
+[008]
+
+Date/Time Executed:
+Sun Sep 6 09:21:44 PM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Verify analyst workstation UTC reference time.
+
+Command:
+date -u
+
+Output:
+Sun Sep 6 09:21:44 PM UTC 2026
+
+Interpretation:
+Confirmed analyst workstation is operating in UTC.
+Reference time may be used when documenting investigative activity.
+
+Error/Limitations:
+Command reflects analyst system time only and is not evidence of incident activity.
+
+[009]
+
+Date/Time Executed:
+Sun Sep 6 10:15:35 PM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Examine Linux host execution artifacts, credential-access indicators, shell history, authentication events, filesystem activity, and process telemetry from DEV-LNX-07.
+
+Commands:
+
+cat 02_DEV_LNX_07/auditd.log
+
+cat 02_DEV_LNX_07/auth.log
+
+cat 02_DEV_LNX_07/bash_history.txt
+
+cat 02_DEV_LNX_07/credential_file_snapshots.txt
+
+cat 02_DEV_LNX_07/filesystem_timeline.csv
+
+cat 02_DEV_LNX_07/journal_process_events.jsonl
+
+Output:
+Displayed auditd records, authentication logs, shell history, credential file snapshots, filesystem timeline entries, and process execution events associated with npm, node, setup.mjs, Bun runtime activity, cloud tooling, and cleanup behavior.
+
+Interpretation:
+Evidence shows an execution chain beginning with npm ci, followed by node setup.mjs, extraction of a Bun runtime, execution of Math_c91b7f01.js, access to credential files (.npmrc, GitHub, AWS, Kubernetes, Vault), execution of discovery commands against AWS/Kubernetes/Vault, and deletion of temporary artifacts.
+
+The observed behavior exceeds normal package installation activity and warrants further investigation into package compromise, credential access, cloud access, propagation, and exfiltration.
+
+Error/Limitations:
+Events demonstrate behavior but do not yet identify the originating package version, publishing identity, network destinations, or downstream propagation path.
+Additional corroboration is required from package, GitHub, network, AWS, Kubernetes, and Vault artifacts.
+
+[010]
+
+Date/Time Executed:
+Sun Sep 6 10:36:05 PM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Analyze package installation artifacts, process execution evidence, network connections, quarantined specimens, and host configuration to reconstruct the execution chain on DEV-LNX-07.
+
+Commands:
+
+cat 02_DEV_LNX_07/memory/README.txt
+
+cat 02_DEV_LNX_07/network_connections_snapshot.txt
+
+cat 02_DEV_LNX_07/npm_install_2026-08-04.log
+
+cat 02_DEV_LNX_07/os_release.txt
+
+jq . 02_DEV_LNX_07/package-lock.json
+
+cat 02_DEV_LNX_07/process_tree.csv
+
+cat 02_DEV_LNX_07/quarantine/Math_c91b7f01.js.txt
+
+cat 02_DEV_LNX_07/quarantine/quarantine_metadata.json
+
+cat 02_DEV_LNX_07/quarantine/setup.mjs.txt
+
+cat 02_DEV_LNX_07/users_and_groups.txt
+
+Output:
+Displayed package dependency information, npm installation logs, process execution chain, network connections, sanitized specimen strings, quarantine metadata, and local user information.
+
+Interpretation:
+Evidence indicates that @datasprout/cache-helper version 2.9.4 executed a preinstall lifecycle script (setup.mjs) during npm ci. The script launched a Bun runtime, executed Math_c91b7f01.js, accessed credential-bearing files, queried AWS/Kubernetes/Vault-related resources, established outbound network connections, and removed temporary artifacts. The package appears to have reached billing-portal as a transitive dependency through @kestrelbridge/build-tools.
+
+Error/Limitations:
+Evidence demonstrates execution and associated activity but does not yet prove successful credential misuse, propagation, or exfiltration. Additional GitHub, npm registry, AWS, Kubernetes, Vault, and network telemetry must be examined.
+
+[011]
+
+Date/Time Executed:
+Sun Sep 6 10:40:05 PM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Analyze CI/CD runner activity, build provenance, dependency execution, cache behavior, environment exposure, and OIDC access on GH-RUNNER-03.
+
+Commands:
+
+ls -la 03_CI_GH_RUNNER_03/
+
+cat 03_CI_GH_RUNNER_03/artifact_provenance.json
+
+cat 03_CI_GH_RUNNER_03/build_manifest.json
+
+cat 03_CI_GH_RUNNER_03/cache_inventory.csv
+
+cat 03_CI_GH_RUNNER_03/environment_variable_names.txt
+
+cat 03_CI_GH_RUNNER_03/filesystem_timeline.csv
+
+cat 03_CI_GH_RUNNER_03/job_884210_checkout_api.log
+
+cat 03_CI_GH_RUNNER_03/job_884511_nightly.log
+
+cat 03_CI_GH_RUNNER_03/oidc_claims_884210.json
+
+cat 03_CI_GH_RUNNER_03/process_tree.csv
+
+cat 03_CI_GH_RUNNER_03/runner_version.txt
+
+Output:
+Displayed CI workflow logs, build manifest, process tree, provenance records, cache inventory, OIDC claims, environment variables, and runner configuration.
+
+Interpretation:
+Evidence demonstrates lifecycle-script execution during CI builds. The workflow executed setup.mjs, extracted and ran a Bun runtime, accessed sensitive environment variables, requested an OIDC token, established outbound communications, and persisted activity through a shared npm cache into a later nightly job.
+
+Error/Limitations:
+Current evidence establishes suspicious activity on the runner but does not yet identify the publishing identity, GitHub audit events, repository modifications, or cloud actions resulting from obtained credentials.
+
+[012]
+
+Date/Time Executed:
+Sun Sep 6 11:40:30 PM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Examine GitHub audit logs, repository activity, token usage, branch-protection events, repository modifications, and potential persistence mechanisms.
+
+Commands:
+
+cat 04_GITHUB/branch_protection_audit.jsonl
+
+cat 04_GITHUB/organization_audit_log.jsonl
+
+cat 04_GITHUB/repository_access_summary.csv
+
+cat 04_GITHUB/repository_commits.csv
+
+cat 04_GITHUB/repository_diffs/billing-portal_vscode_tasks.diff
+
+cat 04_GITHUB/repository_diffs/checkout-api_claude_settings.diff
+
+cat 04_GITHUB/repository_diffs/workflow_build_diff.txt
+
+cat 04_GITHUB/token_inventory.csv
+
+Output:
+Displayed GitHub audit events, token operations, repository creation activity, commit history, branch protection overrides, IDE configuration changes, and token metadata.
+
+Interpretation:
+Evidence indicates abuse of Chidi Okafor's PAT from source IP 203.0.113.77, creation of unauthorized repositories, encrypted data uploads, branch-protection bypass, and persistence-oriented repository changes involving VS Code and Claude configuration files. Evidence also supports GitHub-based fallback exfiltration and later runner-driven repository activity.
+
+Error/Limitations:
+GitHub audit data identifies activity but does not independently prove the actor's physical identity. Attribution relies on token ownership, source IP correlation, and surrounding evidence.
+
+[013]
+
+Date/Time Executed:
+Mon Sep 7 12:12:13 AM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Investigate package publication history, package versions, token activity, download activity, dependency relationships, and downstream impact.
+
+Commands:
+
+cat 05_NPM_REGISTRY/README_TARBALL_SAFETY.txt
+
+cat 05_NPM_REGISTRY/SBOM_checkout-api_cyclonedx.json
+
+cat 05_NPM_REGISTRY/download_access.csv
+
+cat 05_NPM_REGISTRY/internal_proxy_requests.log
+
+cat 05_NPM_REGISTRY/package_versions.csv
+
+cat 05_NPM_REGISTRY/publish_events.jsonl
+
+cat 05_NPM_REGISTRY/token_activity.csv
+
+Output:
+Displayed package inventory, version history, publication records, token usage, download telemetry, proxy activity, and SBOM dependency relationships.
+
+Interpretation:
+Evidence identifies one legitimate package release and three unauthorized patch releases published using Chidi Okafor's npm publishing token from source IP 203.0.113.77. The unauthorized versions introduced preinstall lifecycle hooks and additional files associated with the observed execution chain. Download records confirm multiple internal systems retrieved affected versions.
+
+Error/Limitations:
+Evidence confirms package publication and distribution activity but does not yet independently prove downstream execution on every system that downloaded a package.
+
+[014]
+
+Date/Time Executed:
+Mon Sep 7 12:21:37 AM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Examine AWS CloudTrail activity, secret access events, IAM/OIDC trust relationships, and GuardDuty findings to determine credential use, cloud access scope, and potential post-exfiltration abuse.
+
+Commands:
+
+cat 06_AWS/cloudtrail_dev_and_runner.json
+
+cat 06_AWS/secret_access_summary.csv
+
+cat 06_AWS/GitHubDeployRole_trust_policy.json
+
+cat 06_AWS/guardduty_findings.json
+
+Output:
+Displayed CloudTrail events, secret access activity, OIDC trust-policy configuration, and GuardDuty findings associated with developer and CI runner credentials.
+
+Interpretation:
+Evidence shows initial credential discovery activity originating from DEV-LNX-07, followed by later use of the same AWS identity from suspicious source IP 203.0.113.77. Cloud activity includes successful secret enumeration and retrieval. CI runner activity obtained OIDC credentials and accessed production parameters. The OIDC trust policy appears broader than necessary.
+
+Error/Limitations:
+CloudTrail evidence demonstrates API activity but does not reveal actual secret contents because values are not included in the synthetic dataset.
+
+[015]
+
+Date/Time Executed:
+Mon Sep 7 12:30:23 AM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Investigate Kubernetes RBAC permissions, Kubernetes audit activity, service account access, Vault authentication, Vault secret access, and token governance controls.
+
+Commands:
+
+cat 07_KUBERNETES_VAULT/kube_rbac_snapshot.yaml
+
+cat 07_KUBERNETES_VAULT/kubernetes_audit.jsonl
+
+cat 07_KUBERNETES_VAULT/kubernetes_secret_metadata.csv
+
+cat 07_KUBERNETES_VAULT/service_account_token_review.json
+
+cat 07_KUBERNETES_VAULT/vault_audit.jsonl
+
+cat 07_KUBERNETES_VAULT/vault_policy_ci_publisher.hcl
+
+cat 07_KUBERNETES_VAULT/vault_token_lease_metadata.json
+
+Output:
+Displayed Kubernetes RBAC configuration, Kubernetes audit logs, secret metadata, service-account authentication records, Vault audit events, Vault policy information, and token lease metadata.
+
+Interpretation:
+Evidence demonstrates successful access to Kubernetes build namespace secrets and Vault CI/staging secrets using credentials associated with the ci-publisher service account. The same service account and Vault token were later used from suspicious IP address 203.0.113.77. Several access attempts exceeded assigned privileges and were denied. The Vault token was long-lived, renewable, lacked CIDR restrictions, and was present on a developer workstation.
+
+Error/Limitations:
+Evidence identifies successful and denied secret-access operations but does not expose actual secret values. Contents remain redacted in the synthetic environment.
+
+[016]
+
+Date/Time Executed:
+Mon Sep 7 12:39:48 AM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Analyze network communications, exfiltration activity, DNS resolution, TLS sessions, firewall actions, proxy records, and flow telemetry to identify primary and fallback exfiltration channels.
+
+Commands:
+
+cat 08_NETWORK/proxy_access.log
+
+cat 08_NETWORK/README_PCAP.txt
+
+cat 08_NETWORK/firewall.csv
+
+cat 08_NETWORK/netflow.csv
+
+cat 08_NETWORK/zeek/conn.log
+
+cat 08_NETWORK/zeek/http.log
+
+cat 08_NETWORK/zeek/dns.log
+
+cat 08_NETWORK/zeek/ssl.log
+
+Output:
+Displayed DNS lookups, TLS connections, HTTP replay data, proxy activity, firewall actions, and flow telemetry associated with DEV-LNX-07 and GH-RUNNER-03.
+
+Interpretation:
+Evidence demonstrates a primary HTTPS-based exfiltration channel to npm-cache.example.invalid (198.51.100.44) and a fallback GitHub-based channel using api.github.example.invalid (192.0.2.80). The workstation and CI runner both transmitted data. Later containment successfully blocked the primary channel, after which activity shifted to the GitHub fallback.
+
+Error/Limitations:
+The PCAP is a sanitized replay and should not be used as the sole authority for byte counts. Exfiltration volume estimates should be corroborated with proxy, firewall, netflow, and repository upload evidence.
+
+[017]
+
+Date/Time Executed:
+Mon Sep 7 12:47:17 AM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Review detection, response, containment actions, threat hunting results, package recall activities, SIEM correlations, and SOC case notes.
+
+Commands:
+
+cat 09_DETECTION_AND_RESPONSE/containment_actions.csv
+
+cat 09_DETECTION_AND_RESPONSE/edr_alerts.jsonl
+
+cat 09_DETECTION_AND_RESPONSE/initial_threat_hunt_results.csv
+
+cat 09_DETECTION_AND_RESPONSE/package_recall_log.csv
+
+cat 09_DETECTION_AND_RESPONSE/red_herring_note.txt
+
+cat 09_DETECTION_AND_RESPONSE/siem_correlations.csv
+
+cat 09_DETECTION_AND_RESPONSE/soc_case_notes.txt
+
+Output:
+Displayed containment timeline, EDR alerts, threat-hunt results, package recall activities, SIEM correlations, and SOC notes.
+
+Interpretation:
+The initial containment effort focused on DEV-LNX-07 and token revocation but failed to address GH-RUNNER-03, shared npm caches, Kubernetes identities, Vault tokens, and OIDC trust relationships. This allowed a nightly CI job to re-execute the malicious package and continue compromise activity.
+
+Error/Limitations:
+Threat-hunt results identify confirmed and potential impact but do not provide complete forensic validation for all downstream hosts.
+
+[017]
+
+Date/Time Executed:
+Mon Sep 7 12:47:17 AM UTC 2026
+
+Working Directory:
+~/DFIR106/DFIR106_Student_Pack/DFIR106_WORKING_COPY
+
+Purpose:
+Review detection, response, containment actions, threat hunting results, package recall activities, SIEM correlations, and SOC case notes.
+
+Commands:
+
+cat 09_DETECTION_AND_RESPONSE/containment_actions.csv
+
+cat 09_DETECTION_AND_RESPONSE/edr_alerts.jsonl
+
+cat 09_DETECTION_AND_RESPONSE/initial_threat_hunt_results.csv
+
+cat 09_DETECTION_AND_RESPONSE/package_recall_log.csv
+
+cat 09_DETECTION_AND_RESPONSE/red_herring_note.txt
+
+cat 09_DETECTION_AND_RESPONSE/siem_correlations.csv
+
+cat 09_DETECTION_AND_RESPONSE/soc_case_notes.txt
+
+Output:
+Displayed containment timeline, EDR alerts, threat-hunt results, package recall activities, SIEM correlations, and SOC notes.
+
+Interpretation:
+The initial containment effort focused on DEV-LNX-07 and token revocation but failed to address GH-RUNNER-03, shared npm caches, Kubernetes identities, Vault tokens, and OIDC trust relationships. This allowed a nightly CI job to re-execute the malicious package and continue compromise activity.
+
+Error/Limitations:
+Threat-hunt results identify confirmed and potential impact but do not provide complete forensic validation for all downstream hosts.
