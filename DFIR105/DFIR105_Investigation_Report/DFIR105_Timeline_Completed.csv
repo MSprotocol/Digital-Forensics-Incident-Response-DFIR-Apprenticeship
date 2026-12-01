@@ -1,0 +1,29 @@
+event_id,timestamp_utc,timestamp_wat,source_file,user_or_process,event_description,significance,confidence
+T001,8/19/2026 0:58,8/19/2026 1:58,filesystem/var/log/journal_export.log,203.0.113.77,Failed password attempt against root,Initial hostile authentication activity observed,High
+T002,8/19/2026 0:59,8/19/2026 1:59,filesystem/var/log/journal_export.log,203.0.113.77,Failed password attempt against invalid user admin,Credential attack activity,High
+T003,8/19/2026 1:01,8/19/2026 2:01,filesystem/var/log/journal_export.log,203.0.113.77,Failed password attempt against support,Credential attack activity,High
+T004,8/19/2026 1:12,8/19/2026 2:12,filesystem/var/log/journal_export.log,support,Successful password login from 203.0.113.77,Confirmed initial access,High
+T005,8/19/2026 1:13,8/19/2026 2:13,filesystem/var/log/journal_export.log,support,Executed sudo -l,Privilege reconnaissance,High
+T006,8/19/2026 1:13,8/19/2026 2:13,filesystem/var/log/journal_export.log,support,Obtained root shell using sudo,Privilege escalation achieved,High
+T007,8/19/2026 1:15,8/19/2026 2:15,network/dns_queries.log,support,Resolved updates-check.example to 198.51.100.44,Preparation for malicious tool retrieval,High
+T008,8/19/2026 1:15,8/19/2026 2:15,network/proxy_transactions.log,support,Downloaded health-check.sh from 198.51.100.44,Ingress tool transfer,High
+T009,8/19/2026 1:17,8/19/2026 2:17,filesystem/var/log/journal_export.log,support,Created unauthorized account svc-backup,Persistence established through new account,High
+T010,8/19/2026 1:18,8/19/2026 2:18,metadata/stat_suspicious_files.txt,svc-backup,authorized_keys file created for svc-backup,SSH persistence established,High
+T011,8/19/2026 1:18,8/19/2026 2:18,filesystem/var/log/journal_export.log,support,Added svc-backup to sudo group,Administrative privileges assigned,High
+T012,8/19/2026 1:20,8/19/2026 2:20,filesystem/var/log/journal_export.log,root,Cron persistence deployed via system-health task,Scheduled attacker persistence,High
+T013,8/19/2026 1:22,8/19/2026 2:22,filesystem/var/log/journal_export.log,system-health.service,System Health Telemetry Agent started,Persistence activated,High
+T014,8/19/2026 1:29,8/19/2026 2:29,filesystem/var/log/journal_export.log,system-health.service,Collection completed and hostbundle archive generated,Data collection confirmed,High
+T015,8/19/2026 1:29,8/19/2026 2:29,network/proxy_transactions.log,curl,POST upload of 84631 bytes to 198.51.100.44,First confirmed data transfer,High
+T016,8/19/2026 1:30,8/19/2026 2:30,network/proxy_transactions.log,curl,Additional outbound upload activity,Continued exfiltration,High
+T017,8/19/2026 1:39,8/19/2026 2:39,filesystem/var/log/journal_export.log,root,Executed history -c,Anti-forensic activity commenced,High
+T018,8/19/2026 1:39,8/19/2026 2:39,filesystem/var/log/journal_export.log,root,Deleted support bash history,Evidence destruction attempt,High
+T019,8/19/2026 1:41,8/19/2026 2:41,filesystem/var/log/journal_export.log,root,Truncated auth.log,Authentication log tampering,High
+T020,8/19/2026 1:42,8/19/2026 2:42,filesystem/var/log/journal_export.log,svc-backup,Successful public-key login from 203.0.113.77,Persistence account actively used,High
+T021,8/19/2026 1:50,8/19/2026 2:50,network/proxy_transactions.log,curl,Recurring upload activity observed,Ongoing exfiltration,High
+T022,8/19/2026 2:00,8/19/2026 3:00,network/proxy_transactions.log,curl,Recurring upload activity observed,Ongoing exfiltration,High
+T023,8/19/2026 2:10,8/19/2026 3:10,network/proxy_transactions.log,curl,Recurring upload activity observed,Ongoing exfiltration,High
+T024,8/19/2026 2:10,8/19/2026 3:10,filesystem/var/log/journal_export.log,support,Support session closed,End of attacker support session,High
+T025,8/19/2026 2:17,8/19/2026 3:17,filesystem/var/log/journal_export.log,Responder,Authorized responder root login from 10.20.30.50,Incident response activity,High
+T026,8/19/2026 2:18,8/19/2026 3:18,volatile/systemctl_status_20260819_0218UTC.txt,system-health.service,Scheduled collection cycle executed,Malicious activity active during acquisition,High
+T027,8/19/2026 2:18,8/19/2026 3:18,volatile/ps_aux_20260819_0218UTC.txt,curl,Uploading hostbundle_20260819_021800.tgz during acquisition,Live exfiltration observed,High
+T028,8/19/2026 2:18,8/19/2026 3:18,volatile/ss_tupan_20260819_0218UTC.txt,curl,Established connection to 198.51.100.44:8080,Live attacker communication channel observed,High

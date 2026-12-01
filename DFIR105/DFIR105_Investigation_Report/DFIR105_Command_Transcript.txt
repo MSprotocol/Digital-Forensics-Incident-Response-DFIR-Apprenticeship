@@ -1,0 +1,433 @@
+DFIR105 COMMAND TRANSCRIPT
+Student name: Mohammed Mohammed Sangari
+Student ID: DFIR-13397
+Case ID: DFIR105-2026-017
+
+Analysis system:
+Kali Linux
+
+Start time (UTC):
+Wed Sep 2 01:54:28 PM UTC 2026
+
+ENTRY 001
+
+Timestamp (UTC/WAT):
+UTC: Wed Sep 2 01:54:28 PM UTC 2026
+WAT: Wed Sep 2 02:54:28 PM WAT 2026
+
+Command:
+find . -type f | sort
+
+Purpose:
+Enumerate extracted package contents and verify expected DFIR105 evidence structure.
+
+Relevant output:
+Confirmed presence of assignment documentation, templates, tools, documentation files, evidence archive, and hash verification files.
+
+Interpretation:
+Student package extracted successfully and contains the expected files required for evidence verification and investigation.
+
+Evidence file(s) referenced:
+DFIR105_Final_Assignment_Student_Pack
+Evidence/DFIR105-2026-017
+
+ENTRY 002
+
+Timestamp (UTC/WAT):
+UTC: Wed Sep 2 02:08:47 PM UTC 2026
+WAT: Wed Sep 2 03:08:47 PM WAT 2026
+
+Command:
+sha256sum -c ubuntu-app01_snapshot.tar.gz.sha256
+
+Purpose:
+Verify integrity of the supplied evidence archive before analysis.
+
+Relevant output:
+ubuntu-app01_snapshot.tar.gz: OK
+
+Interpretation:
+The calculated SHA-256 value matched the expected value contained within the verification file. The archive integrity was successfully validated.
+
+Evidence file(s) referenced:
+Evidence/DFIR105-2026-017/Original_Evidence_DO_NOT_EDIT/ubuntu-app01_snapshot.tar.gz
+Evidence/DFIR105-2026-017/Original_Evidence_DO_NOT_EDIT/ubuntu-app01_snapshot.tar.gz.sha256
+
+ENTRY 003
+
+Timestamp (UTC/WAT):
+UTC: Wed Sep 2 02:16:22 PM UTC 2026
+WAT: Wed Sep 2 03:16:22 PM WAT 2026
+
+Command:
+./Tools/02_create_safe_workspace.sh DFIR-13397
+
+Purpose:
+Create a defensible forensic workspace that separates original evidence, working copies and analyst-generated outputs.
+
+Relevant output:
+Workspace created successfully.
+Original evidence stored in read-only location.
+Working and output directories generated.
+
+Interpretation:
+A structured forensic workspace was successfully established in accordance with the DFIR105 safe-start procedure.
+
+Evidence file(s) referenced:
+Tools/02_create_safe_workspace.sh
+DFIR105_WORK_DFIR-13397/
+
+ENTRY 004
+
+Timestamp (UTC/WAT):
+UTC: Wed Sep 2 02:26:18 PM UTC 2026
+WAT: Wed Sep 2 03:26:18 PM WAT 2026
+
+Command:
+./Tools/01_verify_evidence.sh
+
+Purpose:
+Verify integrity of the supplied archive and all extracted evidence files prior to analysis.
+
+Relevant Output:
+All evidence files matched the supplied SHA-256 manifests.
+
+PASS: The archive and extracted evidence match the supplied SHA-256 manifests.
+
+Interpretation:
+Integrity verification completed successfully. No evidence corruption or modification was detected.
+
+Evidence file(s) referenced:
+Evidence/DFIR105-2026-017/Documentation/evidence_contents.sha256
+Evidence/DFIR105-2026-017/Original_Evidence_DO_NOT_EDIT/ubuntu-app01_snapshot.tar.gz
+
+ENTRY 005
+
+Timestamp (UTC/WAT):
+Wed Sep  2 02:57:42 PM UTC 2026
+
+Command:
+find . -type f | sort
+
+Purpose:
+Identify available evidence sources and plan investigation workflow.
+
+Relevant Output:
+Enumeration of case context, authentication, network, persistence, metadata, and volatile evidence.
+
+Interpretation:
+Evidence sources sufficient to establish baseline, reconstruct attack timeline, and determine scope of compromise.
+
+Evidence file(s) referenced:
+ubuntu-app01_snapshot/*
+
+ENTRY 006
+
+Timestamp (UTC/WAT):
+UTC: Wed Sep 2 02:57:42 PM UTC 2026
+WAT: Wed Sep 2 03:57:42 PM WAT 2026
+
+Command:
+cat ubuntu-app01_snapshot/case_context/*.txt
+
+Purpose:
+Establish investigation scope, approved baseline, and acquisition limitations.
+
+Relevant Output:
+Identified approved users, approved services, unauthorized baseline deviations, suspicious external destination, and evidence collection limitations.
+
+Interpretation:
+The baseline confirms several unauthorized accounts, services, scheduled tasks and external communications that require technical validation throughout the investigation.
+
+Evidence file(s) referenced:
+01_case_intake.txt
+02_asset_and_identity_baseline.txt
+03_change_calendar.txt
+04_acquisition_notes.txt
+
+ENTRY 007
+
+Timestamp (UTC/WAT):
+UTC: Wed Sep 2 03:53:53 PM UTC 2026
+WAT: Wed Sep 2 04:53:53 PM WAT 2026
+
+Command:
+date -u
+
+Purpose:
+Record an investigation timestamp before account and privilege analysis.
+
+Relevant Output:
+Wed Sep 2 03:53:53 PM UTC 2026
+
+Interpretation:
+Timestamp captured and documented for subsequent evidence-review activities.
+
+Evidence file(s) referenced:
+N/A
+
+ENTRY 008
+
+Timestamp (UTC/WAT):
+UTC: Wed Sep 2 04:11:11 PM UTC 2026
+WAT: Wed Sep 2 05:11:11 PM WAT 2026
+
+Command:
+cat ubuntu-app01_snapshot/filesystem/etc/passwd
+
+cat ubuntu-app01_snapshot/filesystem/etc/group
+
+Purpose:
+Identify local accounts, verify approved identities, and determine privilege assignments.
+
+Relevant Output:
+Unauthorized account svc-backup identified with interactive shell access.
+Group membership revealed sudo privileges assigned to svc-backup and support.
+
+Interpretation:
+The system contains an unauthorized privileged account capable of interactive logon and administrative activity.
+
+Evidence file(s) referenced:
+filesystem/etc/passwd
+filesystem/etc/group
+
+ENTRY 009
+
+Timestamp (UTC/WAT):
+UTC: Wed Sep 2 04:20:11 PM UTC 2026
+WAT: Wed Sep 2 05:20:11 PM WAT 2026
+
+Command:
+grep -E "Failed password|Accepted password|Accepted publickey|session opened|sudo" auth.log
+
+grep -E "Failed password|Accepted password|Accepted publickey|session opened|sudo" auth.log.1
+
+Purpose:
+Identify authentication activity, successful access, failed login attempts, and potential privilege use.
+
+Relevant Output:
+Successful SSH public-key authentication for unauthorized account svc-backup from 203.0.113.77. Failed logins observed from 192.0.2.90.
+
+Interpretation:
+Evidence supports SSH key-based access through the unauthorized privileged account svc-backup.
+
+Evidence file(s) referenced:
+filesystem/var/log/auth.log
+filesystem/var/log/auth.log.1
+
+ENTRY 010
+
+Timestamp (UTC/WAT):
+UTC: Wed Sep 2 04:24:22 PM UTC 2026
+WAT: Wed Sep 2 05:24:22 PM WAT 2026
+
+Command:
+cat filesystem/home/svc-backup/.ssh/authorized_keys
+
+cat filesystem/home/support/.ssh/authorized_keys
+
+Purpose:
+Determine which SSH keys were configured and correlate them with authentication activity.
+
+Relevant Output:
+SSH public key identified for unauthorized account svc-backup.
+Separate key identified for support account.
+
+Interpretation:
+The ssh authorized_keys file for svc-backup enabled successful SSH public-key authentication and constitutes a confirmed persistence mechanism.
+
+Evidence file(s) referenced:
+filesystem/home/svc-backup/.ssh/authorized_keys
+filesystem/home/support/.ssh/authorized_keys
+
+ENTRY 011
+
+Timestamp (UTC/WAT):
+UTC: Wed Sep 2 04:34:05 PM UTC 2026
+WAT: Wed Sep 2 05:34:05 PM WAT 2026
+
+Command:
+grep -i "svc-backup" filesystem/var/log/audit/audit.log
+
+grep -i "useradd|groupadd|usermod|authorized_keys" filesystem/var/log/audit/audit.log
+
+grep -i "svc-backup" filesystem/var/log/syslog
+
+Purpose:
+Determine account creation history, privilege assignment activity, and attribution.
+
+Relevant Output:
+Audit records showed creation of svc-backup and addition to the sudo group by account UID 1002 (support).
+
+Interpretation:
+The support account was used to create an unauthorized privileged account that was subsequently used for remote access.
+
+Evidence file(s) referenced:
+filesystem/var/log/audit/audit.log
+filesystem/var/log/syslog
+
+ENTRY 012
+
+Timestamp (UTC/WAT):
+UTC: Wed Sep 2 04:42:13 PM UTC 2026
+WAT: Wed Sep 2 05:42:13 PM WAT 2026
+
+Command:
+cat metadata/stat_suspicious_files.txt
+
+cat metadata/find_recent_files.txt
+
+Purpose:
+Establish timestamps and sequence of suspicious artifact creation.
+
+Relevant Output:
+Timestamps identified for unauthorized script deployment, SSH key creation, cron persistence, systemd persistence, and empty bash history.
+
+Interpretation:
+Evidence supports a coordinated persistence-establishment phase preceding the first confirmed unauthorized login.
+
+Evidence file(s) referenced:
+metadata/stat_suspicious_files.txt
+metadata/find_recent_files.txt
+
+ENTRY 013
+
+Timestamp (UTC/WAT):
+UTC: Wed Sep 2 04:48:36 PM UTC 2026
+WAT: Wed Sep 2 05:48:36 PM WAT 2026
+
+Command:
+cat filesystem/etc/cron.d/system-health
+
+cat filesystem/etc/systemd/system/system-health.service
+
+cat filesystem/var/tmp/.cache/health-check.sh.sanitized.txt
+
+Purpose:
+Determine persistence methods, execution context, and functionality of suspicious script.
+
+Relevant Output:
+Cron task, systemd service, and shell script all reference health-check.sh. Script performs host-data collection and stages compressed archives.
+
+Interpretation:
+Unauthorized persistence mechanisms repeatedly execute a script designed to collect and stage host information for onward transfer.
+
+Evidence file(s) referenced:
+filesystem/etc/cron.d/system-health
+filesystem/etc/systemd/system/system-health.service
+filesystem/var/tmp/.cache/health-check.sh.sanitized.txt
+
+ENTRY 014
+
+Timestamp (UTC/WAT):
+UTC: Thu Sep 3 02:37:58 PM UTC 2026
+WAT: Thu Sep 3 03:37:58 PM WAT 2026
+
+Command:
+cat ubuntu-app01_snapshot/volatile/ps_aux_20260819_0218UTC.txt
+
+cat ubuntu-app01_snapshot/volatile/systemctl_status_20260819_0218UTC.txt
+
+cat ubuntu-app01_snapshot/volatile/ss_tupan_20260819_0218UTC.txt
+
+cat ubuntu-app01_snapshot/volatile/lsof_network_20260819_0218UTC.txt
+
+Purpose:
+Validate persistence execution, running processes and active network communications during volatile acquisition.
+
+Relevant output:
+health-check.sh running as root.
+system-health.service active and enabled.
+curl uploading hostbundle_20260819_021800.tgz.
+Established connection to 198.51.100.44:8080.
+
+Interpretation:
+The persistence mechanisms were operational and actively collecting, staging and transmitting data at the time of volatile evidence collection.
+
+Evidence file(s) referenced:
+volatile/ps_aux_20260819_0218UTC.txt
+volatile/systemctl_status_20260819_0218UTC.txt
+volatile/ss_tupan_20260819_0218UTC.txt
+volatile/lsof_network_20260819_0218UTC.txt
+
+ENTRY 015
+
+Timestamp (UTC/WAT):
+UTC: Thu Sep 3 03:55:18 PM UTC 2026
+WAT: Thu Sep 3 04:55:18 PM WAT 2026
+
+Command:
+cat ubuntu-app01_snapshot/volatile/last_logins_20260819_0218UTC.txt
+
+cat ubuntu-app01_snapshot/volatile/who_w_20260819_0218UTC.txt
+
+cat ubuntu-app01_snapshot/filesystem/home/support/.bash_history.recovered.txt
+
+Purpose:
+Identify login activity, active users, account attribution and recovered command execution history.
+
+Relevant output:
+support logged in from 203.0.113.77.
+svc-backup logged in from 203.0.113.77.
+Recovered commands showed script download, account creation, SSH key installation, sudo assignment, persistence deployment, archive creation, and history deletion.
+
+Interpretation:
+Recovered shell history directly links the support account to every major stage of the attack lifecycle, including persistence, collection, staging and anti-forensic activity.
+
+Evidence file(s) referenced:
+volatile/last_logins_20260819_0218UTC.txt
+volatile/who_w_20260819_0218UTC.txt
+filesystem/home/support/.bash_history.recovered.txt
+
+ENTRY 016
+
+Timestamp (UTC/WAT):
+UTC: Thu Sep 3 04:18:03 PM UTC 2026
+WAT: Thu Sep 3 05:18:03 PM WAT 2026
+
+Command:
+cat ubuntu-app01_snapshot/filesystem/var/log/journal_export.log
+
+cat ubuntu-app01_snapshot/filesystem/var/log/ufw.log
+
+cat ubuntu-app01_snapshot/filesystem/var/log/apache2/access.log
+
+Purpose:
+Corroborate authentication activity, privilege escalation, persistence execution, firewall activity and web-server access.
+
+Relevant output:
+Accepted password for support from 203.0.113.77.
+sudo root shell obtained.
+svc-backup created.
+history deleted.
+auth.log truncated.
+Repeated outbound traffic to 198.51.100.44:8080.
+
+Interpretation:
+Journal evidence independently validates the complete attack chain and confirms anti-forensic activity intended to conceal attacker actions.
+
+Evidence file(s) referenced:
+filesystem/var/log/journal_export.log
+filesystem/var/log/ufw.log
+filesystem/var/log/apache2/access.log
+
+ENTRY 017
+
+Timestamp (UTC/WAT):
+UTC: Thu Sep 3 04:18:03 PM UTC 2026
+WAT: Thu Sep 3 05:18:03 PM WAT 2026
+
+Command:
+cat ubuntu-app01_snapshot/filesystem/tmp/stage/hostbundle_20260819_012700.tgz.manifest.txt
+
+Purpose:
+Determine the contents and potential sensitivity of files staged for transfer.
+
+Relevant output:
+Archive members included passwd, group, SSH configuration files, SSH host keys, application configuration files, authorized_keys and bash history.
+
+Interpretation:
+The staged archive contained sensitive operating system, authentication and application configuration material, indicating potential exposure of privileged information through the confirmed transfer workflow.
+
+Evidence file(s) referenced:
+filesystem/tmp/stage/hostbundle_20260819_012700.tgz.manifest.txt
